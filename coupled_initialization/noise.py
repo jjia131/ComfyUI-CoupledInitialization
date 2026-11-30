@@ -26,10 +26,12 @@ def validate_seed(seed):
 def validate_image_batch(samples):
     if not isinstance(samples, torch.Tensor) or samples.is_nested:
         raise ValueError("Coupled Initialization expects a regular image latent tensor.")
-    if samples.layout != torch.strided or samples.ndim != 4:
+    # ComfyUI gives some still-image models a singleton frame dimension.
+    image_shape = samples.ndim == 4 or (samples.ndim == 5 and samples.shape[2] == 1)
+    if samples.layout != torch.strided or not image_shape:
         raise ValueError(
-            "Coupled Initialization v0.1 expects image latents [batch, channels, height, width]. "
-            "Video and nested latents are not supported in this version."
+            "Coupled Initialization expects image latents [batch, channels, height, width] "
+            "or [batch, channels, 1, height, width]."
         )
     if not samples.is_floating_point() or any(size < 1 for size in samples.shape):
         raise ValueError("Coupled Initialization expects a nonempty floating-point image batch.")

@@ -2,15 +2,12 @@ cff-version: 1.2.0
 message: "If you use Coupled Initialization in research, please cite Couple to Control and Antithetic Noise in Diffusion Models; BibTeX entries for both are in README.md."
 title: "Coupled Initialization: Coupled noise initialization for diverse generation"
 type: software
-version: 0.1.0
+version: 0.2.0
 license: MIT
 authors:
   - family-names: Jia
     given-names: Jing
     website: "https://jjia131.github.io/"
-  - family-names: Shen
-    given-names: Liyue
-    website: "https://liyueshen.engin.umich.edu/"
   - family-names: Wang
     given-names: Guanyang
     website: "https://guanyangwang.github.io/"
